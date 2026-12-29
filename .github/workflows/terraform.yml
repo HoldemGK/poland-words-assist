@@ -82,7 +82,7 @@ jobs:
   plan:
     name: "Terraform Plan"
     needs: test-and-lint
-    #if: false # TODO: Temporarily disabled — will skip on merge/push
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -190,9 +190,7 @@ jobs:
   apply:
     name: "Terraform Apply"
     needs: plan
-    if: |
-      (github.ref == 'refs/heads/master' && github.event_name == 'push') ||
-      (github.event_name == 'workflow_dispatch' && inputs.auto_apply == true)
+    if: github.event_name == 'workflow_dispatch' && inputs.auto_apply == true
     runs-on: ubuntu-latest
     environment: production
     defaults:
